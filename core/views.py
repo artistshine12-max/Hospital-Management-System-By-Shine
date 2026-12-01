@@ -44,7 +44,7 @@ from django.db.models.functions import TruncMonth
 from django.utils import timezone
 
 
-@login_required
+# @login_required
 def dashboard(request):
 
     # Dashboard Cards
@@ -184,7 +184,7 @@ def patient_list(request):
     )
 
 
-@login_required
+# @login_required
 def add_patient(request):
     if request.method == "POST":
         form = PatientForm(request.POST)
@@ -201,7 +201,7 @@ def add_patient(request):
     return render(request, "patient_form.html", {"form": form})
 
 
-@login_required
+ # @login_required
 def edit_patient(request, id):
     patient = get_object_or_404(Patient, id=id)
     if request.method == "POST":
@@ -222,7 +222,7 @@ def delete_patient(request, id):
 
 
 # Doctor Views
-@login_required
+# @login_required
 
 def doctor_list(request):
 
@@ -295,7 +295,7 @@ def delete_doctor(request, id):
 
 
 # Appointment Views
-@login_required
+# @login_required
 def appointment_list(request):
 
     search = request.GET.get("search", "")
@@ -659,7 +659,7 @@ def delete_notification(request, id):
     notification.delete()
 
     return redirect("notifications")
-@login_required
+# @login_required
 def mark_all_notifications(request):
 
     Notification.objects.filter(
@@ -675,7 +675,7 @@ def delete_all_notifications(request):
     Notification.objects.all().delete()
 
     return redirect("notifications")
-@login_required
+# @login_required
 def notification_count(request):
 
     unread = Notification.objects.filter(
@@ -699,7 +699,7 @@ from .forms import (
 
 from .models import UserProfile
 
-@login_required
+# @login_required
 def profile(request):
 
     profile, created = UserProfile.objects.get_or_create(
@@ -713,7 +713,7 @@ def profile(request):
             "profile": profile
         }
     )
-@login_required
+# @login_required
 def edit_profile(request):
 
     profile, created = UserProfile.objects.get_or_create(
@@ -764,7 +764,7 @@ def edit_profile(request):
             "profile_form": profile_form,
         }
     )
-@login_required
+ # @login_required
 def change_password(request):
 
     if request.method == "POST":
@@ -805,7 +805,7 @@ def change_password(request):
     )
 from .models import HospitalSettings,Department
 from .forms import HospitalSettingsForm,DepartmentForm
-@login_required
+ # @login_required
 def hospital_settings(request):
 
     settings_obj, created = HospitalSettings.objects.get_or_create(id=1)
@@ -840,7 +840,7 @@ def hospital_settings(request):
             "form": form
         }
     )
-@login_required
+#  @login_required
 def department_list(request):
     departments = Department.objects.all()
     return render(
